@@ -6,7 +6,7 @@
 Intro to Mechatronics, Fall 2026 · College of Engineering, Mechanical Engineering Department, Abu Dhabi University
 Instructor: Dr. Claudio Vignola
 
-![Final prototype](Final design.jpeg)
+![Final prototype](Final_design.jpeg)
 
 ---
 
