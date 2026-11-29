@@ -243,9 +243,6 @@ Simulation figures come from compiling the firmware against stand-in Arduino lib
 
 Supervised by Dr. Claudio Vignola.
 
-## Poster
-
-![Project poster](Poster.png)
 
 ## References
 
