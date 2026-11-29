@@ -50,7 +50,7 @@ An MPU6050 inertial sensor measures the vehicle's pitch and roll. An ESP32 turns
 | 5 A blade fuses | 6 | One per actuator driver |
 | Steel vehicle frame, triangular base and top plates | 1 each | U-joints at the base, 1/4" rod ends on top |
 
-![CAD model](docs/images/cad-model.png)
+
 
 ### Platform geometry
 
@@ -109,8 +109,8 @@ Battery (−) → distribution block (−) → all BTS7960 B−
 
 Both ESP32 boards run from the USB power bank, with their grounds tied to the motor-driver ground. The two ESP32 logic supplies feed the BTS7960 VCC pins at 3.3 V.
 
-![Power and signal paths](docs/images/power-signal-paths.png)
-![Organized wiring](docs/images/wiring-overview.jpg)
+
+![Organized wiring](Final_wiring.jpeg)
 
 ## How It Works
 
@@ -118,7 +118,7 @@ The system is two independent programs that share only the 12 V battery, so a fa
 
 ### Platform controller
 
-![Platform flowchart](docs/images/platform-flowchart.png)
+![Platform flowchart](flowchart_2.png)
 
 1. **Start-up and homing.** Drivers start off. The MPU6050 is calibrated (450 readings, about 2 s) and the power-up tilt is stored as "level". After a 3 s pause, all legs run down to their limit switches to find position zero, then rise to the 75 mm home height. The actuator potentiometers are not connected, so leg positions are estimated from run time.
 2. **Tilt estimation.** The MPU6050 is read at 250 Hz. A complementary filter (τ = 0.2 s) blends the gyroscope (fast, but drifts) with the accelerometer (stable, but noisy). Accelerometer correction is applied only when total acceleration is between 0.8 g and 1.2 g, followed by 0.1 s smoothing.
@@ -134,7 +134,7 @@ The system is two independent programs that share only the 12 V battery, so a fa
 
 ### Vehicle controller
 
-![Car flowchart](docs/images/car-flowchart.png)
+![Car flowchart](Flowchart.png)
 
 The car ESP32 advertises as a Bluetooth LE device named `HEXAPOD-CAR` and works with the **Adafruit Bluefruit Connect** app (Control Pad).
 
@@ -236,16 +236,16 @@ Simulation figures come from compiling the firmware against stand-in Arduino lib
 
 | Name | Student ID |
 |---|---|
-| Mohammed Farhan | 1088454 |
+| Mohammad Elfateh | 1095706 |
 | Abdulla Massad | 1093999 |
-| Mohammad Ali El Fateh | 1095706 |
+| Mohammad Farhan | 1088454 |
 | Hamad Mohammad Al Kaabi | 1093913 |
 
 Supervised by Dr. Claudio Vignola.
 
 ## Poster
 
-![Project poster](docs/images/poster.png)
+![Project poster](Poster.png)
 
 ## References
 
@@ -257,6 +257,3 @@ Supervised by Dr. Claudio Vignola.
 6. Infineon, *BTS 7960 High Current PN Half Bridge Data Sheet*.
 7. Adafruit, *Bluefruit LE Connect for iOS and Android*, Adafruit Learning System.
 
-## License
-
-<!-- TODO: choose a license (for example MIT for code) and add a LICENSE file. -->
